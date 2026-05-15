@@ -122,6 +122,8 @@ def get_or_build_tokenizer(config, ds, lang):
         tokenizer.pre_tokenizer = Whitespace() # Tách từ bằng khoảng trắng
         trainer = WordLevelTrainer(special_tokens=["[UNK]", "[PAD]", "[SOS]", "[EOS]"], min_frequency=2) # min_frequency=2 nghĩa là để một từ xuất hiện trong từ vựng, nó phải có có tần suất ít nhất là 2
         tokenizer.train_from_iterator(get_all_sentences(ds, lang), trainer=trainer)
+
+        tokenizer_path.parent.mkdir(parents=True, exist_ok=True)
         tokenizer.save(str(tokenizer_path))
         
     else: 
